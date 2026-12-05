@@ -269,32 +269,47 @@ font-size: 13px;
   }
 }
 
+
+.logo-container {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
 .logo-container > img:first-child {
- display: block;
- width: 70%;
- margin-left: 10%;
- height: auto;
- margin-top: 10px;
+  display: block;
+  width: 70%;
+  margin-left: 10%;
+  height: auto;
+  margin-top: 10px;
 }
 
 .logo-container .稲穂 {
- position: absolute;
- width: 35%;
- height: auto;
- left: 19%;
- top: -15%;
- object-fit: contain;
- transform: translateX(-50%);
- transform-origin: 50% 85%;
- animation: rice-sway 3s ease-in-out infinite;
+  position: absolute;
+  width: 35%;
+  height: auto;
+  left: 19%;
+  top: -15%;
+  object-fit: contain;
+  transform: translateX(-50%);
+  transform-origin: 50% 85%;
+  animation: rice-sway 3s ease-in-out infinite;
 }
+
 @media (max-width: 600px) {
+  .logo-container > img:first-child {
+    width: 85%;
+    margin-left: 5%;
+  }
+
   .logo-container .稲穂 {
-    width: 35%;
-    left: 19%;
+    width: 42%;
+    left: 17%;
     top: -3%;
   }
 }
+
 .visually-hidden {
   position: absolute;
   width: 1px;
