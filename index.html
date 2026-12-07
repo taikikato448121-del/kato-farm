@@ -582,7 +582,6 @@ opening.remove();
 
 </section>
 
-
 <style>
 #hero-visual {
 position: relative;
@@ -761,6 +760,86 @@ transform: translate(-50%, -50%);
     gap: 12px;
   }
 }
+
+/* トップ写真スライド */
+#hero-visual .hero-slider {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+#hero-visual .hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+#hero-visual .hero-slide.active {
+  opacity: 1;
+  z-index: 1;
+}
+
+#hero-visual .hero-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* 写真を少し暗くする */
+#hero-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: rgba(0,0,0,0.30);
+  pointer-events: none;
+}
+
+/* メッセージ */
+#hero-visual .hero-message {
+  z-index: 3;
+}
+
+/* スライドの丸印 */
+#hero-visual .hero-dots {
+  position: absolute;
+  z-index: 4;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+}
+
+#hero-visual .hero-dot {
+  width: 11px;
+  height: 11px;
+  min-width: 11px;
+  padding: 0;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+#hero-visual .hero-dot.active {
+  background: white;
+}
+
+/* スマートフォン */
+@media (max-width: 600px) {
+  #hero-visual .hero-dots {
+    bottom: 18px;
+    gap: 12px;
+  }
+}
+
 </style>
 
 <script>
