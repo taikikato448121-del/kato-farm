@@ -536,23 +536,51 @@ opening.remove();
 </header>
 </header>
 
+
 <section id="hero-visual">
 
-<img
-src="株式会社加藤農場風景.jpg"
-alt="株式会社加藤農場の農場風景"
-class="hero-background"
->
+  <div class="hero-slider">
 
-<div class="hero-message">
-<p>
-大切な農地を引き受けることで、<br>
-耕作放棄地が出ないよう地域の農地保全に<br>
-取り組んでいます。
-</p>
-</div>
+    <div class="hero-slide active">
+      <img src="株式会社加藤農場風景.jpg" alt="株式会社加藤農場の農地風景">
+    </div>
+
+    <div class="hero-slide">
+      <img src="KIMG2757.JPG" alt="稲刈り作業">
+    </div>
+
+    <div class="hero-slide">
+      <img src="KIMG1595.JPG" alt="大豆収穫作業">
+    </div>
+
+    <div class="hero-slide">
+      <img src="ドローン.jpeg" alt="ドローンによる防除作業">
+    </div>
+
+    <div class="hero-slide">
+      <img src="田植え.jpeg" alt="田植え時の可変施肥">
+    </div>
+
+  </div>
+
+  <div class="hero-message">
+    <p>
+      大切な農地を引き受けることで、<br>
+      耕作放棄地が出ないよう地域の農地保全に<br>
+      取り組んでいます。
+    </p>
+  </div>
+
+  <div class="hero-dots">
+    <button class="hero-dot active" data-index="0"></button>
+    <button class="hero-dot" data-index="1"></button>
+    <button class="hero-dot" data-index="2"></button>
+    <button class="hero-dot" data-index="3"></button>
+    <button class="hero-dot" data-index="4"></button>
+  </div>
 
 </section>
+
 <style>
 #hero-visual {
 position: relative;
@@ -657,7 +685,154 @@ opacity: 1;
 transform: translate(-50%, -50%);
 }
 }
+
+#hero-visual .hero-slider {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+#hero-visual .hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+#hero-visual .hero-slide.active {
+  opacity: 1;
+  z-index: 1;
+}
+
+#hero-visual .hero-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+}
+
+#hero-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: rgba(0,0,0,0.30);
+  pointer-events: none;
+}
+
+#hero-visual .hero-message {
+  z-index: 3;
+}
+
+#hero-visual .hero-dots {
+  position: absolute;
+  z-index: 4;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+}
+
+#hero-visual .hero-dot {
+  width: 11px;
+  height: 11px;
+  min-width: 11px;
+  padding: 0;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+#hero-visual .hero-dot.active {
+  background: white;
+}
+
+@media (max-width: 600px) {
+  #hero-visual .hero-dots {
+    bottom: 18px;
+    gap: 12px;
+  }
+}
 </style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const slider = document.querySelector("#hero-visual .hero-slider");
+  const slides = document.querySelectorAll("#hero-visual .hero-slide");
+  const dots = document.querySelectorAll("#hero-visual .hero-dot");
+
+  if (!slider || slides.length !== 5 || dots.length !== 5) {
+    return;
+  }
+
+  let currentIndex = 0;
+  let timer;
+
+  function showSlide(index) {
+    currentIndex = (index + slides.length) % slides.length;
+
+    slides.forEach(function(slide, i) {
+      slide.classList.toggle("active", i === currentIndex);
+    });
+
+    dots.forEach(function(dot, i) {
+      dot.classList.toggle("active", i === currentIndex);
+    });
+  }
+
+  function startAutoSlide() {
+    clearInterval(timer);
+
+    timer = setInterval(function() {
+      showSlide(currentIndex + 1);
+    }, 5000);
+  }
+
+  // 丸印をタップして切り替え
+  dots.forEach(function(dot, index) {
+    dot.addEventListener("click", function() {
+      showSlide(index);
+      startAutoSlide();
+    });
+  });
+
+  // 左右スワイプ
+  let touchStartX = 0;
+  let touchEndX = 0;
+
+  slider.addEventListener("touchstart", function(event) {
+    touchStartX = event.changedTouches[0].screenX;
+  }, { passive: true });
+
+  slider.addEventListener("touchend", function(event) {
+    touchEndX = event.changedTouches[0].screenX;
+
+    const difference = touchStartX - touchEndX;
+
+    if (Math.abs(difference) > 50) {
+      if (difference > 0) {
+        showSlide(currentIndex + 1);
+      } else {
+        showSlide(currentIndex - 1);
+      }
+
+      startAutoSlide();
+    }
+  }, { passive: true });
+
+  // 最初の写真から開始
+  showSlide(0);
+  startAutoSlide();
+
+});
+</script>
 <main>
 <section id="about">
 <h2>私たちについて</h2>
