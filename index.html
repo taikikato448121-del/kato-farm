@@ -914,6 +914,81 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 </script>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const slider = document.querySelector("#hero-visual .hero-slider");
+  const slides = document.querySelectorAll("#hero-visual .hero-slide");
+  const dots = document.querySelectorAll("#hero-visual .hero-dot");
+
+  if (!slider || slides.length !== 5 || dots.length !== 5) {
+    return;
+  }
+
+  let currentIndex = 0;
+  let timer;
+
+  function showSlide(index) {
+    currentIndex = (index + slides.length) % slides.length;
+
+    slides.forEach(function(slide, i) {
+      slide.classList.toggle("active", i === currentIndex);
+    });
+
+    dots.forEach(function(dot, i) {
+      dot.classList.toggle("active", i === currentIndex);
+    });
+  }
+
+  function startAutoSlide() {
+    clearInterval(timer);
+
+    timer = setInterval(function() {
+      showSlide(currentIndex + 1);
+    }, 5000);
+  }
+
+  // 丸印をタップして切り替え
+  dots.forEach(function(dot, index) {
+    dot.addEventListener("click", function() {
+      showSlide(index);
+      startAutoSlide();
+    });
+  });
+
+  // 左右スワイプ
+  let touchStartX = 0;
+  let touchEndX = 0;
+
+  slider.addEventListener("touchstart", function(event) {
+    touchStartX = event.changedTouches[0].screenX;
+  }, { passive: true });
+
+  slider.addEventListener("touchend", function(event) {
+    touchEndX = event.changedTouches[0].screenX;
+
+    const difference = touchStartX - touchEndX;
+
+    if (Math.abs(difference) > 50) {
+      if (difference > 0) {
+        showSlide(currentIndex + 1);
+      } else {
+        showSlide(currentIndex - 1);
+      }
+
+      startAutoSlide();
+    }
+  }, { passive: true });
+
+  // 最初の写真から開始
+  showSlide(0);
+  startAutoSlide();
+
+});
+</script>
+
 <main>
 <section id="about">
 <h2>私たちについて</h2>
