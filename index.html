@@ -2155,17 +2155,18 @@ document.getElementById("modal-image").src = "";
  transition: 0.3s;
 }
 
-/* 農業イラスト */
 .footer-illustration {
+  display: block;
   width: 100%;
-  height: clamp(110px, 18vw, 240px);
-  background-image: url("footer-farm.png");
+  height: clamp(70px, 18vw, 240px);
+  margin: 0;
+  padding: 0;
+  background-image: url("/footer-farm.png");
   background-repeat: no-repeat;
   background-position: center top;
   background-size: 100% auto;
 }
 
-/* フッター全体 */
 .farm-footer {
   background: #075b35;
   color: #fff;
@@ -2175,7 +2176,6 @@ document.getElementById("modal-image").src = "";
   max-width: none;
 }
 
-/* 加藤農場 */
 .farm-footer h2 {
   font-size: 32px;
   letter-spacing: 5px;
@@ -2183,13 +2183,11 @@ document.getElementById("modal-image").src = "";
   color: #fff;
 }
 
-/* 住所 */
 .footer-address {
   font-size: 15px;
   margin: 0 0 25px;
 }
 
-/* メニュー */
 .farm-footer .footer-menu {
   display: flex;
   justify-content: center;
@@ -2207,13 +2205,11 @@ document.getElementById("modal-image").src = "";
   font-size: 14px;
 }
 
-/* コピーライト */
 .farm-footer .copyright {
   font-size: 13px;
   margin: 25px 0 0;
 }
 
-/* スマートフォン */
 @media (max-width: 600px) {
   .footer-illustration {
     height: 110px;
