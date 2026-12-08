@@ -2283,6 +2283,23 @@ document.getElementById("modal-image").src = "";
     bottom: 12px;
   }
 }
+/* 横向きでもフッターを画面いっぱいにする */
+@media screen and (max-width: 950px) and (orientation: landscape) {
+
+  .footer-illustration,
+  .farm-footer {
+    width: 100vw;
+    max-width: none;
+    margin-left: calc(50% - 50vw);
+    box-sizing: border-box;
+  }
+
+  .footer-illustration {
+    background-size: 100% auto;
+    background-position: center top;
+  }
+
+}
 </style>
 
 </body>
