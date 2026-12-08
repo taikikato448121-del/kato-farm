@@ -2250,6 +2250,33 @@ document.getElementById("modal-image").src = "";
 .farm-footer .footer-menu a {
   color: #fff !important;
 }
+/* スマホ横向き専用 */
+@media screen and (max-width: 950px) and (orientation: landscape) {
+
+  .footer-illustration {
+    width: 100%;
+    height: 180px;
+    background-size: auto 180px;
+    background-position: center bottom;
+  }
+
+  .farm-footer {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    box-sizing: border-box;
+    padding: 25px 4% 30px;
+  }
+
+  .farm-footer .footer-menu {
+    gap: 12px 18px;
+  }
+
+  .fixed-buttons {
+    right: 12px;
+    bottom: 12px;
+  }
+}
 </style>
 
 </body>
