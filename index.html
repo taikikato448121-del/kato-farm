@@ -2155,25 +2155,74 @@ document.getElementById("modal-image").src = "";
  transition: 0.3s;
 }
 
-.footer-illustration {
-  display: block;
-  width: 100%;
-  height: clamp(70px, 18vw, 240px);
-  margin: 0;
-  padding: 0;
-  background-image: url("/footer-farm農業.png");
-  background-repeat: no-repeat;
-  background-position: center top;
-  background-size: 100% auto;
+
+/* 固定ボタン */
+.fixed-buttons {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 9999;
 }
 
+.instagram-button {
+  background: linear-gradient(
+    45deg,
+    #feda75 0%,
+    #fa7e1e 25%,
+    #d62976 50%,
+    #962fbf 75%,
+    #4f5bd5 100%
+  );
+  color: white;
+  padding: 12px 20px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.page-top-button {
+  width: 46px;
+  height: 46px;
+  background: rgba(255,255,255,0.9);
+  color: #426B3C;
+  border: 1.5px solid #426B3C;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 24px;
+}
+
+/* 上部イラスト */
+.footer-illustration {
+  display: block;
+  width: 100vw;
+  max-width: none;
+  height: 180px;
+  margin-left: calc(50% - 50vw);
+  padding: 0;
+  box-sizing: border-box;
+  background-image: url("/footer-farm農業.png");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: 100% 100%;
+}
+
+/* 緑色のフッター */
 .farm-footer {
+  width: 100vw;
+  max-width: none;
+  margin-left: calc(50% - 50vw);
+  box-sizing: border-box;
   background: #075b35;
   color: #fff;
   text-align: center;
   padding: 30px 5% 35px;
-  margin: 0;
-  max-width: none;
 }
 
 .farm-footer h2 {
@@ -2197,6 +2246,8 @@ document.getElementById("modal-image").src = "";
   border-bottom: 1px solid rgba(255,255,255,0.6);
   padding: 20px 0;
   margin: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 .farm-footer .footer-menu a {
@@ -2210,13 +2261,11 @@ document.getElementById("modal-image").src = "";
   margin: 25px 0 0;
 }
 
-@media (max-width: 600px) {
+/* スマートフォン縦向き */
+@media screen and (max-width: 600px) and (orientation: portrait) {
   .footer-illustration {
     height: 180px;
-    background-position: center top;
-    background-size: 100% auto;
   }
-}
 
   .farm-footer {
     padding: 25px 15px 30px;
@@ -2234,43 +2283,14 @@ document.getElementById("modal-image").src = "";
     font-size: 12px;
   }
 }
-.farm-footer .footer-menu {
-  background: transparent !important;
-  box-shadow: none !important;
-}
 
-.farm-footer .footer-menu a {
-  color: #fff !important;
-}
-.farm-footer .footer-menu {
-  background: transparent !important;
-  min-height: auto;
-}
-
-.farm-footer .footer-menu a {
-  color: #fff !important;
-}
-/* スマホ横向き専用 */
-@media screen and (max-width: 950px) and (orientation: landscape) {
-
-.footer-illustration {
-  display: block;
-  width: 100%;
-  max-width: none;
-  height: 220px;
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  background-size: 100% auto;
-  background-position: center top;
-  background-repeat: no-repeat;
-}
+/* 横向き画面 */
+@media screen and (orientation: landscape) {
+  .footer-illustration {
+    height: 220px;
+  }
 
   .farm-footer {
-    width: 100%;
-    max-width: none;
-    margin: 0;
-    box-sizing: border-box;
     padding: 25px 4% 30px;
   }
 
@@ -2282,23 +2302,6 @@ document.getElementById("modal-image").src = "";
     right: 12px;
     bottom: 12px;
   }
-}
-/* 横向きでもフッターを画面いっぱいにする */
-@media screen and (max-width: 950px) and (orientation: landscape) {
-
-  .footer-illustration,
-  .farm-footer {
-    width: 100vw;
-    max-width: none;
-    margin-left: calc(50% - 50vw);
-    box-sizing: border-box;
-  }
-
-  .footer-illustration {
-    background-size: 100% auto;
-    background-position: center top;
-  }
-
 }
 </style>
 
