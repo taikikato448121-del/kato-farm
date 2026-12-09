@@ -2297,6 +2297,25 @@ document.getElementById("modal-image").src = "";
     bottom: 12px;
   }
 }
+/* パソコン版：フッターメニューを中央揃え */
+@media screen and (min-width: 601px) {
+  .farm-footer nav.footer-menu {
+    width: 100%;
+    display: flex;
+    justify-content: center !important;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+    box-sizing: border-box;
+  }
+
+  .farm-footer nav.footer-menu a {
+    display: inline-block;
+    text-align: center;
+  }
+}
 </style>
 
 </body>
