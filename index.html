@@ -2257,7 +2257,25 @@ document.getElementById("modal-image").src = "";
   font-size: 13px;
   margin: 25px 0 0;
 }
+/* スマホ縦画面：フッター画像 */
+@media screen and (max-width: 600px) {
 
+  .footer-illustration {
+    display: block !important;
+    width: 100vw !important;
+    max-width: none !important;
+    height: auto !important;
+
+    margin-left: calc(50% - 50vw) !important;
+    margin-right: 0 !important;
+    padding: 0 !important;
+
+    object-fit: contain;
+    background-image: none !important;
+    box-sizing: border-box;
+  }
+
+}
 
 /* 横向き画面 */
 @media screen and (orientation: landscape) {
