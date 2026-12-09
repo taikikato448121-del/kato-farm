@@ -2065,8 +2065,11 @@ document.getElementById("modal-image").src = "";
 </script>
 
 
-<!-- 農業イラスト付きフッター -->
-<div class="footer-illustration"></div>
+<img
+  src="/footer-farm農業.png"
+  class="footer-illustration"
+  alt="稲穂と田園風景と大豆のイラスト"
+>
 
 <footer class="farm-footer">
 
@@ -2198,19 +2201,14 @@ document.getElementById("modal-image").src = "";
   font-size: 24px;
 }
 
-/* 上部イラスト */
 .footer-illustration {
   display: block;
-  width: 100vw;
+  width: 100%;
   max-width: none;
-  height: 180px;
-  margin-left: calc(50% - 50vw);
+  height: auto;
+  margin: 0;
   padding: 0;
-  box-sizing: border-box;
-  background-image: url("/footer-farm農業.png");
-  background-repeat: no-repeat;
-  background-position: center center;
-  background-size: 100% 100%;
+  object-fit: contain;
 }
 
 /* 緑色のフッター */
