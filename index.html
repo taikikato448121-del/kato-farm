@@ -2294,23 +2294,27 @@ document.getElementById("modal-image").src = "";
     text-align: center;
   }
 }
-/* スマホでフッターイラストを画面幅いっぱいにする */
+/* スマホ縦画面：フッター画像の重複を防ぐ */
 @media screen and (max-width: 600px) {
+
   .footer-illustration {
-    display: block;
+    display: block !important;
     width: 100vw !important;
     max-width: none !important;
+    height: 180px !important;
+
     margin-left: calc(50% - 50vw) !important;
     margin-right: 0 !important;
-    padding: 0;
-    height: 180px;
-    box-sizing: border-box;
+    padding: 0 !important;
 
-    background-image: url("/footer-farm農業.png");
-    background-repeat: no-repeat;
-    background-position: center top;
-    background-size: 100% auto;
+    background-image: url("/footer-farm農業.png") !important;
+    background-repeat: no-repeat !important;
+    background-position: center top !important;
+    background-size: 100% auto !important;
+
+    box-sizing: border-box;
   }
+
 }
 </style>
 
